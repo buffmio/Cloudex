@@ -1,0 +1,158 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+@layer base {
+  html {
+    color-scheme: light;
+    height: 100%;
+    background-color: var(--color-ground);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    height: 100%;
+    background-color: var(--color-ground);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 20px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  #root {
+    height: 100%;
+  }
+
+  th {
+    font-weight: 500;
+  }
+
+  ::selection {
+    background-color: var(--color-ink);
+    color: var(--color-surface);
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input[type="checkbox"]:focus-visible,
+  input[type="radio"]:focus-visible,
+  select:focus-visible,
+  [tabindex="0"]:focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+
+  input:not([type="checkbox"]):not([type="radio"]):focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: -1px;
+  }
+
+  [data-terminal-surface] {
+    color-scheme: dark;
+  }
+
+  [data-terminal-surface] ::selection {
+    background-color: rgba(255, 255, 255, 0.22);
+    color: var(--color-terminal-ink);
+  }
+
+  [data-terminal-surface] :focus-visible {
+    outline-color: var(--color-terminal-ink);
+  }
+}
+
+.h-screen-dvh {
+  height: 100vh;
+  height: 100dvh;
+}
+
+.min-h-screen-dvh {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes cloudex-overlay-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cloudex-breathe-contract {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(0.86);
+    opacity: 0.84;
+  }
+}
+
+@keyframes cloudex-breathe-ring-contract {
+  0%, 100% {
+    transform: scale(1.22);
+    opacity: 0.28;
+  }
+  50% {
+    transform: scale(0.86);
+    opacity: 0.08;
+  }
+}
+
+.cloudex-breathe-ring {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cloudex-overlay-enter {
+    animation: cloudex-overlay-in 160ms var(--ease-out) both;
+  }
+
+  .cloudex-breathe-badge {
+    animation: cloudex-breathe-contract 2.2s ease-in-out infinite;
+  }
+
+  .cloudex-breathe-ring {
+    animation: cloudex-breathe-ring-contract 2.2s ease-in-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-spin {
+    animation-duration: 6s;
+  }
+
+  .animate-pulse,
+  .animate-bounce,
+  .animate-ping {
+    animation: none;
+  }
+
+  .transition-transform,
+  .transition-all {
+    transition-property: color, background-color, border-color, opacity;
+  }
+}

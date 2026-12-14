@@ -1,0 +1,29 @@
+.worktrees/
+.superpowers/
+
+# Environment & local overrides
+.env
+.env.*
+!.env.example
+
+# Go build & test artifacts
+/cloudex
+/bin/
+*.exe
+*.test
+*.out
+coverage.out
+
+# Node / frontend build artifacts
+web/node_modules/
+web/dist/*
+!web/dist/.gitkeep
+
+# OS / editor noise
+.DS_Store
+
+# Test files excluded from public repository
+*_test.go
+**/__tests__/
+web/src/test-setup.ts
+web/vitest.config.ts

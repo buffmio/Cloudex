@@ -1,0 +1,55 @@
+services:
+  cloudex:
+    build: .
+    image: ${CLOUDEX_IMAGE:-ghcr.io/buffmio/cloudex:latest}
+    mem_limit: 512m
+    restart: unless-stopped
+    ports:
+      - "${CLOUDEX_PORT:-8080}:8080"
+    environment:
+      GOMEMLIMIT: 384MiB
+      PORT: "8080"
+      CLOUDEX_MASTER_KEY: "${CLOUDEX_MASTER_KEY:-}"
+      DATABASE_URL: "${DATABASE_URL:-postgres://cloudex:cloudex@postgres:5432/cloudex?sslmode=disable}"
+      CLOUDEX_INIT_ADMIN_USER: "${CLOUDEX_INIT_ADMIN_USER:-}"
+      CLOUDEX_INIT_ADMIN_PASSWORD: "${CLOUDEX_INIT_ADMIN_PASSWORD:-}"
+      CLOUDEX_SYNC_GLOBAL_CONCURRENCY: "${CLOUDEX_SYNC_GLOBAL_CONCURRENCY:-3}"
+      CLOUDEX_SYNC_PER_ACCOUNT_CONCURRENCY: "${CLOUDEX_SYNC_PER_ACCOUNT_CONCURRENCY:-2}"
+      CLOUDEX_SSH_MAX_SESSIONS: "${CLOUDEX_SSH_MAX_SESSIONS:-20}"
+      CLOUDEX_SSH_IDLE_TIMEOUT: "${CLOUDEX_SSH_IDLE_TIMEOUT:-30m}"
+    depends_on:
+      postgres:
+        condition: service_healthy
+        required: false
+
+  postgres:
+    image: postgres:16-alpine
+    profiles: ["local-db"]
+    mem_limit: 256m
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: "${POSTGRES_USER:-cloudex}"
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:-cloudex}"
+      POSTGRES_DB: "${POSTGRES_DB:-cloudex}"
+    command:
+      - postgres
+      - -c
+      - shared_buffers=64MB
+      - -c
+      - work_mem=2MB
+      - -c
+      - maintenance_work_mem=32MB
+      - -c
+      - effective_cache_size=128MB
+      - -c
+      - max_connections=30
+    volumes:
+      - cloudex_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-cloudex} -d ${POSTGRES_DB:-cloudex}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  cloudex_pgdata:

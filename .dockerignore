@@ -1,0 +1,27 @@
+.git/
+.github/
+.gitignore
+.worktrees/
+.superpowers/
+.devcontainer/
+
+# Local environment overrides
+.env
+.env.*
+!.env.example
+
+# Go build & test artifacts
+/cloudex
+/bin/
+*.exe
+*.test
+*.out
+coverage.out
+
+# Node dependencies and local build output (rebuilt cleanly in Stage 1)
+web/node_modules/
+web/dist/
+
+# Docs & OS metadata
+docs/
+.DS_Store
