@@ -206,4 +206,4 @@ COMPOSE_PROFILES="" docker compose config -q
 
 ## 许可证
 
-Copyright © 2026 buffmio。本项目基于 [Apache License 2.0](LICENSE)（`Apache-2.0`）发布。
+Copyright © 2026 buffmio。本项目基于 [Apache License 2.0](LICENSE)（`Apache-2.0`）发布，版权归属信息见 [NOTICE](NOTICE)。
