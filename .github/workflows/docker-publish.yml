@@ -82,6 +82,7 @@ jobs:
           labels: |
             org.opencontainers.image.title=Cloudex
             org.opencontainers.image.description=Lightweight multi-cloud VM console for AWS, Azure, and GCP
+            org.opencontainers.image.licenses=Apache-2.0
 
       - name: Build and push Docker image
         uses: docker/build-push-action@v6

@@ -203,3 +203,7 @@ docker build -t cloudex:local .
 COMPOSE_PROFILES=local-db docker compose config -q
 COMPOSE_PROFILES="" docker compose config -q
 ```
+
+## 许可证
+
+Copyright © 2026 buffmio。本项目基于 [Apache License 2.0](LICENSE)（`Apache-2.0`）发布。
